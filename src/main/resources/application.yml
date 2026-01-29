@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: enterprise-ai-chat
+
+  # PostgreSQL
+  datasource:
+    url: jdbc:postgresql://localhost:5432/enterprise_ai
+    username: admin
+    password: admin123
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # MongoDB
+  data:
+    mongodb:
+      uri: mongodb://admin:admin123@localhost:27017/enterprise_ai?authSource=admin
+
+  # Redis
+  redis:
+    host: localhost
+    port: 6379
+
+server:
+  port: 8081
+
+# Agent Service
+agent:
+  url: http://localhost:8000
+
+# Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+# Logging
+logging:
+  level:
+    root: WARN
+    com.enterprise.ai: DEBUG
+    org.mongodb.driver: WARN
+    org.springframework.security: WARN
+    io.netty: WARN
