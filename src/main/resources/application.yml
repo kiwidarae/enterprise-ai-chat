@@ -34,6 +34,7 @@ server:
 # Agent Service
 agent:
   url: http://localhost:8000
+  use-dummy: false
 
 # Swagger/OpenAPI
 springdoc:

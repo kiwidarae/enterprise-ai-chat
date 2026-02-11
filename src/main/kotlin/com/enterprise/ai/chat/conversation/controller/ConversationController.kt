@@ -60,6 +60,28 @@ class ConversationController(
     }
 
     @Operation(
+        summary = "메시지 페이지네이션 조회",
+        description = """대화의 메시지를 커서 기반으로 페이지네이션하여 조회합니다.
+            - 파라미터 없이 호출: 최근 메시지부터 limit개 반환
+            - before: 해당 메시지 ID 이전의 메시지들 반환 (스크롤 업)
+            - around: 해당 메시지 ID 기준 앞뒤 메시지 반환 (특정 위치로 이동)"""
+    )
+    @ApiResponses(
+        ApiResponse(responseCode = "200", description = "조회 성공"),
+        ApiResponse(responseCode = "404", description = "대화를 찾을 수 없음")
+    )
+    @GetMapping("/{id}/messages")
+    fun getMessages(
+        @Parameter(description = "대화 ID") @PathVariable id: String,
+        @Parameter(description = "사용자 ID") @RequestHeader("X-User-Id", required = false) userId: String?,
+        @Parameter(description = "이 메시지 ID 이전 메시지 조회") @RequestParam(required = false) before: String?,
+        @Parameter(description = "이 메시지 ID 기준 앞뒤 메시지 조회") @RequestParam(required = false) around: String?,
+        @Parameter(description = "조회할 메시지 수 (기본값: 20, 최대: 100)") @RequestParam(defaultValue = "20") limit: Int
+    ): Mono<MessagesPageResponse> {
+        return conversationService.getMessages(id, getUserId(userId), before, around, limit)
+    }
+
+    @Operation(
         summary = "대화 제목 수정",
         description = "대화의 제목을 변경합니다."
     )
